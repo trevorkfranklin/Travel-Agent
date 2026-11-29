@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 11, 28)
+TODAY = date(2026, 11, 29)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -37,6 +37,9 @@ while d <= end:
 # first (11/28-11/29) has already passed its Friday-departure cutoff (today IS that
 # Saturday), leaving 6 genuinely available/bookable weekends. See the
 # kids_calendar_reassessment_note added to config.json for the full event list.
+# Re-verified fresh from the raw Finn and Fallon event list again on 2026-11-29 (per
+# AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's list"
+# guidance) -- same 6 weekends, unchanged.
 AVAILABLE_WEEKENDS = [
     ("2026-12-11", "2026-12-13"),
     ("2027-01-01", "2027-01-03"),
@@ -50,6 +53,7 @@ AVAILABLE_WEEKENDS = [
 CONFLICTS = {
     ("2026-12-11", "2026-12-13"): "Already booked: Cancun trip (Haven Riviera Cancun, Thu 12/10-Mon 12/14); Texas A&M basketball vs Florida State (Sat 12/12)",
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's weekend",
+    ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball vs Ole Miss (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
