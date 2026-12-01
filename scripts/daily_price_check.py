@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 11, 29)
+TODAY = date(2026, 12, 1)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -29,17 +29,12 @@ while d <= end:
         WEEKENDS.append((fri.isoformat(), sun.isoformat()))
     d += timedelta(days=1)
 
-# Calendar re-check on 2026-11-28 (all calendars, including Finn and Fallon) found
-# that the 2026-11-27 run's claim ("no Kids event ever lands on Sat/Sun") was WRONG --
-# it apparently only looked at single-day entries and missed the multi-day "Kids"
-# blocks (e.g. Fri-Sun and the ~11-day winter-break block) that actually exist on the
-# calendar. Of the 14 raw Sat/Sun weekends in this window, 7 are kids-blocked, and the
-# first (11/28-11/29) has already passed its Friday-departure cutoff (today IS that
-# Saturday), leaving 6 genuinely available/bookable weekends. See the
-# kids_calendar_reassessment_note added to config.json for the full event list.
-# Re-verified fresh from the raw Finn and Fallon event list again on 2026-11-29 (per
+# Re-verified fresh from the raw Finn and Fallon event list (literal date-range
+# overlap against each Sat/Sun, not an inferred RRULE) on 2026-12-01, per
 # AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's list"
-# guidance) -- same 6 weekends, unchanged.
+# guidance. Of the 13 raw Sat/Sun weekends in the Dec2026-Mar2027 window, 7 are
+# kids-blocked (Dec5/6, Dec19/20, Dec26/27, Jan16/17, Jan30/31, Feb6/7, Feb20/21) --
+# same 6 weekends as the 2026-11-29 run, unchanged.
 AVAILABLE_WEEKENDS = [
     ("2026-12-11", "2026-12-13"),
     ("2027-01-01", "2027-01-03"),
