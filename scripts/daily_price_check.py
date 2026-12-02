@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 1)
+TODAY = date(2026, 12, 2)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -21,7 +21,7 @@ DEAL_THRESHOLD_PCT = 20
 # All Sat/Sun weekends in the 3-month lookahead, Friday-departure/Sunday-return trip.
 WEEKENDS = []
 d = TODAY
-end = date(2027, 2, 28)
+end = date(2027, 3, 2)
 while d <= end:
     if d.weekday() == 5:  # Saturday
         fri = d - timedelta(days=1)
@@ -30,11 +30,11 @@ while d <= end:
     d += timedelta(days=1)
 
 # Re-verified fresh from the raw Finn and Fallon event list (literal date-range
-# overlap against each Sat/Sun, not an inferred RRULE) on 2026-12-01, per
+# overlap against each Sat/Sun, not an inferred RRULE) on 2026-12-02, per
 # AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's list"
 # guidance. Of the 13 raw Sat/Sun weekends in the Dec2026-Mar2027 window, 7 are
 # kids-blocked (Dec5/6, Dec19/20, Dec26/27, Jan16/17, Jan30/31, Feb6/7, Feb20/21) --
-# same 6 weekends as the 2026-11-29 run, unchanged.
+# same 6 weekends as the 2026-12-01 run, unchanged.
 AVAILABLE_WEEKENDS = [
     ("2026-12-11", "2026-12-13"),
     ("2027-01-01", "2027-01-03"),
