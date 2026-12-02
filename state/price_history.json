@@ -44375,6 +44375,34 @@
           "return_date": "2026-12-13",
           "price": 816,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 645,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 645,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 730,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 645,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-02"
@@ -49286,9 +49314,23 @@
           "return_date": "2027-02-14",
           "price": 364,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 735,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 321,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-ECP": {
       "origin": "HOU",
@@ -64173,9 +64215,16 @@
           "return_date": "2027-01-10",
           "price": 1018,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 1949,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-FLL": {
       "origin": "HOU",
@@ -69058,6 +69107,13 @@
           "return_date": "2027-02-14",
           "price": 275,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 484,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-02"
@@ -73905,6 +73961,13 @@
           "depart_date": "2027-01-01",
           "return_date": "2027-01-03",
           "price": 1522,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 924,
           "source": "fast_flights_daily"
         }
       ],
@@ -78853,6 +78916,20 @@
           "return_date": "2027-01-24",
           "price": 243,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 243,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 280,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-02"
@@ -83041,9 +83118,23 @@
           "return_date": "2027-01-10",
           "price": 518,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 766,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 419,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-MCO": {
       "origin": "HOU",
@@ -88013,6 +88104,20 @@
           "return_date": "2027-01-10",
           "price": 194,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 199,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 297,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-02"
@@ -92557,9 +92662,23 @@
           "return_date": "2027-02-28",
           "price": 502,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 1101,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 439,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-MIA": {
       "origin": "HOU",
@@ -97416,9 +97535,16 @@
           "return_date": "2027-01-10",
           "price": 346,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 464,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-MSY": {
       "origin": "HOU",
@@ -111529,9 +111655,16 @@
           "return_date": "2027-02-28",
           "price": 690,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 686,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-ORD": {
       "origin": "HOU",
@@ -121291,9 +121424,16 @@
           "return_date": "2027-01-03",
           "price": 463,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 406,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-PHX": {
       "origin": "HOU",
@@ -126179,6 +126319,13 @@
           "depart_date": "2027-02-26",
           "return_date": "2027-02-28",
           "price": 217,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 461,
           "source": "fast_flights_daily"
         }
       ],
@@ -140832,9 +140979,16 @@
           "return_date": "2027-02-14",
           "price": 621,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 475,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-PVR": {
       "origin": "HOU",
@@ -145698,9 +145852,23 @@
           "return_date": "2027-01-24",
           "price": 655,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 687,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 624,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-PWM": {
       "origin": "HOU",
@@ -150613,9 +150781,51 @@
           "return_date": "2027-01-10",
           "price": 509,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 634,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 1111,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 373,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 376,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 555,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 373,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-RNO": {
       "origin": "HOU",
@@ -155612,9 +155822,44 @@
           "return_date": "2026-12-13",
           "price": 423,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 444,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 381,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 386,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 436,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 410,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-RSW": {
       "origin": "HOU",
@@ -160557,9 +160802,30 @@
           "return_date": "2027-02-28",
           "price": 335,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 520,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 330,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 398,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-SAN": {
       "origin": "HOU",
@@ -165527,9 +165793,23 @@
           "return_date": "2027-02-28",
           "price": 432,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 757,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-02",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 432,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     "HOU-SAV": {
       "origin": "HOU",
