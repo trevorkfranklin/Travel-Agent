@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "total_pairs": 660,
-  "processed": 660,
-  "ok": 652,
-  "err": 2,
-  "skipped_known_bad_routes": 6,
-  "new_observations": 652,
-  "stopped_early": false,
-  "stop_reason": null
+  "processed": 480,
+  "ok": 427,
+  "err": 47,
+  "skipped_known_bad_routes": 0,
+  "new_observations": 427,
+  "stopped_early": true,
+  "stop_reason": "error clustering: batch error rate climbed from ok=351/err=3 at [360/660] to ok=427/err=47 at [480/660] (27 new failures in the last 40 pairs checked, 67.5% batch failure rate). Post-hoc diagnostic probes across 4 unrelated major routes (HOU-ATL, IAH-DEN, HOU-MCO, IAH-ORD) all failed with FlightsNotFound/errorHasStatus:true immediately after stopping the batch, and raw HTML showed a normal (non-captcha, non-consent-wall) Google Flights page title with the data script present but Google's own payload carrying an explicit error status -- same signature as the 2026-11-30 fast_flights_total_block note. Stopped the run manually at the [480/660] checkpoint per AGENT_PROMPT.md step 6f ('if errors start clustering... stop rather than continuing to hammer it') rather than waiting for the script's own 25-consecutive-failure circuit breaker, since failures were interspersed with occasional successes rather than a clean streak. All 427 successful observations through pair 480 are committed. The remaining ~180 pairs (mostly the later-sorted, already-has-recent-observation routes) will be picked up by tomorrow's run via the normal never-checked/oldest-observed prioritization."
 }

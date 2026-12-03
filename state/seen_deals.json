@@ -5969,5 +5969,101 @@
     "discount_pct": 20.2,
     "tier": "Good deal",
     "first_seen": "2026-12-02"
+  },
+  {
+    "key": "IAH-FLL-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "FLL",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 117,
+    "baseline": 197,
+    "discount_pct": 40.6,
+    "tier": "Great deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "HOU-MCO-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "MCO",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 185,
+    "baseline": 266,
+    "discount_pct": 30.5,
+    "tier": "Great deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "HOU-MCO-2027-02-12-2027-02-14",
+    "origin": "HOU",
+    "destination": "MCO",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 208,
+    "baseline": 297.0,
+    "discount_pct": 30.0,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "HOU-MBJ-2027-02-12-2027-02-14",
+    "origin": "HOU",
+    "destination": "MBJ",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 419,
+    "baseline": 562,
+    "discount_pct": 25.4,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "IAH-FLL-2027-02-12-2027-02-14",
+    "origin": "IAH",
+    "destination": "FLL",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 207,
+    "baseline": 275.5,
+    "discount_pct": 24.9,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "IAH-PDX-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "PDX",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 196,
+    "baseline": 251,
+    "discount_pct": 21.9,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "HOU-SFO-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "SFO",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 353,
+    "baseline": 448,
+    "discount_pct": 21.2,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
+  },
+  {
+    "key": "IAH-ORD-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "ORD",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 170,
+    "baseline": 214.5,
+    "discount_pct": 20.7,
+    "tier": "Good deal",
+    "first_seen": "2026-12-03"
   }
 ]
