@@ -6065,5 +6065,77 @@
     "discount_pct": 20.7,
     "tier": "Good deal",
     "first_seen": "2026-12-03"
+  },
+  {
+    "key": "IAH-MEX-2027-02-12-2027-02-14",
+    "origin": "IAH",
+    "destination": "MEX",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 316,
+    "baseline": 467,
+    "discount_pct": 32.3,
+    "tier": "Great deal",
+    "first_seen": "2026-12-04"
+  },
+  {
+    "key": "IAH-MIA-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "MIA",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 137,
+    "baseline": 188,
+    "discount_pct": 27.1,
+    "tier": "Good deal",
+    "first_seen": "2026-12-04"
+  },
+  {
+    "key": "HOU-BNA-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "BNA",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 322,
+    "baseline": 438,
+    "discount_pct": 26.5,
+    "tier": "Good deal",
+    "first_seen": "2026-12-04"
+  },
+  {
+    "key": "HOU-SAN-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "SAN",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 317,
+    "baseline": 427.0,
+    "discount_pct": 25.8,
+    "tier": "Good deal",
+    "first_seen": "2026-12-04"
+  },
+  {
+    "key": "HOU-ABQ-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "ABQ",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 342,
+    "baseline": 445,
+    "discount_pct": 23.1,
+    "tier": "Good deal",
+    "first_seen": "2026-12-04"
+  },
+  {
+    "key": "HOU-SAN-2027-01-22-2027-01-24",
+    "origin": "HOU",
+    "destination": "SAN",
+    "depart_date": "2027-01-22",
+    "return_date": "2027-01-24",
+    "price": 327,
+    "baseline": 415.0,
+    "discount_pct": 21.2,
+    "tier": "Good deal",
+    "first_seen": "2026-12-04"
   }
 ]
