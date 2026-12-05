@@ -392064,6 +392064,48 @@
           "return_date": "2027-02-21",
           "price": 234,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 525,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 482,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 224,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 224,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 297,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 224,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-05"
@@ -397057,6 +397099,48 @@
           "depart_date": "2027-02-19",
           "return_date": "2027-02-21",
           "price": 300,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 486,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 455,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 379,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 295,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 345,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 280,
           "source": "fast_flights_daily"
         }
       ],
@@ -402064,6 +402148,41 @@
           "depart_date": "2027-02-26",
           "return_date": "2027-02-28",
           "price": 203,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 455,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 380,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 203,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 229,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 229,
           "source": "fast_flights_daily"
         }
       ],
@@ -407099,6 +407218,48 @@
           "return_date": "2027-02-21",
           "price": 443,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 550,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 534,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 368,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 368,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 379,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 372,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-05"
@@ -412091,6 +412252,34 @@
           "return_date": "2027-01-10",
           "price": 259,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 478,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 304,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 339,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 324,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-05"
@@ -417082,6 +417271,48 @@
           "depart_date": "2027-02-19",
           "return_date": "2027-02-21",
           "price": 214,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 330,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 498,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 234,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 204,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 240,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 204,
           "source": "fast_flights_daily"
         }
       ],
@@ -424616,6 +424847,48 @@
           "return_date": "2027-02-21",
           "price": 644,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 894,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 867,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 626,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 709,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 644,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 642,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-05"
@@ -429559,6 +429832,13 @@
           "depart_date": "2027-02-19",
           "return_date": "2027-02-21",
           "price": 265,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-05",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 294,
           "source": "fast_flights_daily"
         }
       ],
