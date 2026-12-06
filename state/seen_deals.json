@@ -6197,5 +6197,29 @@
     "discount_pct": 23.2,
     "tier": "Good deal",
     "first_seen": "2026-12-05"
+  },
+  {
+    "key": "HOU-PHX-2027-02-12-2027-02-14",
+    "origin": "HOU",
+    "destination": "PHX",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 257,
+    "baseline": 363.0,
+    "discount_pct": 29.2,
+    "tier": "Good deal",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "key": "HOU-MSY-2027-02-12-2027-02-14",
+    "origin": "HOU",
+    "destination": "MSY",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 257,
+    "baseline": 334.5,
+    "discount_pct": 23.2,
+    "tier": "Good deal",
+    "first_seen": "2026-12-06"
   }
 ]
