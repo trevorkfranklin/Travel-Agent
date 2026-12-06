@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 5)
+TODAY = date(2026, 12, 6)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -31,17 +31,25 @@ while d <= end:
 
 # Re-verified fresh from the raw Finn and Fallon event list (literal date-range
 # overlap against each Sat/Sun, not an inferred RRULE, and not carried forward
-# from any prior run's list) on 2026-12-05, per AGENT_PROMPT.md step 2-4's
+# from any prior run's list) on 2026-12-06, per AGENT_PROMPT.md step 2-4's
 # "always re-derive, don't trust a prior run's list" guidance. Of the 13 raw
-# Sat/Sun weekends in the Dec2026-Mar2027 window (Dec5/6 already past its
-# Friday-departure cutoff today), the literal Finn and Fallon multi-day "Kids"
-# event spans found this run block: Dec5/6, Dec19/20, Dec26/27, Jan16/17,
-# Jan30/31, Feb6/7 -- 6 blocked. Feb20/21 and Feb27/28 were listed as blocked
-# in a 2026-11-28 note, but a fresh re-check of the actual event list today
-# found NO Finn and Fallon event (multi-day or otherwise) overlapping either
-# Sat/Sun -- only a single-day Thursday "Kids" pickup on Feb18/Feb25 that
-# doesn't reach the weekend. Trusting today's literal data over that stale
-# note per the explicit re-derive-every-run instruction: both are available.
+# Sat/Sun weekends in the Dec2026-Mar2027 window, the literal Finn and Fallon
+# multi-day "Kids" event spans found this run block: Dec19/20, Dec26/27 (both
+# covered by one 11-day Dec18-28 winter-break span), Jan16/17 (Jan15-17 span),
+# Jan30/31 (Jan29-31 span), Feb6/7 (Feb5-7 span), and Feb20/21 (Feb19-21 span)
+# -- 6 blocked, 6 available (Dec11/13 weekend's cutoff is tomorrow so still
+# bookable; Mar6/7 is also kids-blocked by a Mar5-7 span but falls right at the
+# edge of the 3-month window so excluded from the pair scope either way).
+# CORRECTION vs the 2026-12-05 run's note: that run claimed NO Finn and Fallon
+# event overlapped Feb20/21 and treated it as available. A direct re-fetch of
+# that calendar for the 2027-02-15..2027-02-25 range today found event id
+# "0k9o1jrr6s28hk1ahaac6f157k_20270219" (updated 2026-04-23, not newly added --
+# this was always there) with start=2027-02-19/end=2027-02-22, i.e. a literal
+# Fri-Sat-Sun span covering Feb19/20/21. That 2026-12-05 claim was simply wrong
+# (likely an oversight reading the raw event list). Feb20/21 is blocked this
+# run and should stay blocked going forward unless the event itself changes --
+# future runs: trust fresh literal re-derivation over any prior run's note,
+# this one included.
 # This also checked all other calendars on the account (Holidays, Texas A&M
 # football/basketball, 9/80 Schedule, Wertheimer Middle School, Jazz-10UG,
 # Patriots-10U) for any "Kids"-titled event; none found outside Finn and Fallon.
@@ -51,12 +59,11 @@ AVAILABLE_WEEKENDS = [
     ("2027-01-08", "2027-01-10"),
     ("2027-01-22", "2027-01-24"),
     ("2027-02-12", "2027-02-14"),
-    ("2027-02-19", "2027-02-21"),
     ("2027-02-26", "2027-02-28"),
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-05 against the Texas A&M men's basketball calendar, the
+# Re-verified 2026-12-06 against the Texas A&M men's basketball calendar, the
 # Holidays in United States calendar, and the primary calendar directly.
 CONFLICTS = {
     ("2026-12-11", "2026-12-13"): "Already booked: Cancun trip (Haven Riviera Cancun, Thu 12/10-Mon 12/14); Texas A&M basketball vs Florida State (Sat 12/12)",
@@ -64,7 +71,6 @@ CONFLICTS = {
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
-    ("2027-02-19", "2027-02-21"): "Texas A&M basketball vs Vanderbilt (Sat 2/20)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
 }
 
