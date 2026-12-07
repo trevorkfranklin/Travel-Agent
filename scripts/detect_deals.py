@@ -8,7 +8,7 @@ import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 6).isoformat()
+TODAY = date(2026, 12, 7).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
