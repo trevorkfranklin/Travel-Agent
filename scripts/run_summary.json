@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "total_pairs": 660,
-  "processed": 660,
-  "ok": 560,
-  "err": 94,
+  "processed": 116,
+  "ok": 26,
+  "err": 84,
   "skipped_known_bad_routes": 6,
-  "new_observations": 560,
-  "stopped_early": false,
-  "stop_reason": null
+  "new_observations": 26,
+  "stopped_early": true,
+  "stop_reason": "error clustering: 25 consecutive failures"
 }

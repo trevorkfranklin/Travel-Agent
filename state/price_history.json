@@ -313666,9 +313666,16 @@
           "return_date": "2027-02-28",
           "price": 277,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-07",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 224,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-07"
     },
     "IAH-MBJ": {
       "origin": "IAH",
@@ -328815,9 +328822,16 @@
           "return_date": "2027-02-28",
           "price": 391,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-07",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 546,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-07"
     },
     "IAH-MIA": {
       "origin": "IAH",
