@@ -44,6 +44,19 @@ def sanity_check_artifact(series_prices):
         if ratio >= 1.8:
             big_jumps += 1
     extreme_range = len(prices) >= 10 and (max(prices) / min(prices) >= 3.5)
+    # Found 2026-12-08: a single brand-new lone-outlier drop today after a long
+    # (20+) run of stable prior prices also needs catching -- the original
+    # "big_jumps>=3 or extreme_range" test only fires on repeated flip-flopping,
+    # but this route (IAH-ATL) demonstrably produces one-off spurious ~$66-77
+    # reads (confirmed the same day on a sibling IAH-ATL pair's flip-flop
+    # history) and a single first-time >=1.8x drop off a long stable baseline
+    # is the same failure mode, just not yet repeated. Treat it as an artifact too.
+    if len(prices) >= 15:
+        prior_stable = prices[:-1]
+        if max(prior_stable) / min(prior_stable) < 1.3:  # prior run was flat/stable
+            last = prices[-1]
+            if last > 0 and prior_stable[-1] / last >= 1.8:
+                return True
     return big_jumps >= 3 or extreme_range
 
 

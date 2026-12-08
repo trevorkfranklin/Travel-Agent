@@ -6221,5 +6221,77 @@
     "discount_pct": 23.2,
     "tier": "Good deal",
     "first_seen": "2026-12-06"
+  },
+  {
+    "key": "HOU-CUN-2027-01-08-2027-01-10",
+    "origin": "HOU",
+    "destination": "CUN",
+    "depart_date": "2027-01-08",
+    "return_date": "2027-01-10",
+    "price": 373,
+    "baseline": 630,
+    "discount_pct": 40.8,
+    "tier": "Great deal",
+    "first_seen": "2026-12-08"
+  },
+  {
+    "key": "HOU-CUN-2027-02-12-2027-02-14",
+    "origin": "HOU",
+    "destination": "CUN",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 374,
+    "baseline": 632,
+    "discount_pct": 40.8,
+    "tier": "Great deal",
+    "first_seen": "2026-12-08"
+  },
+  {
+    "key": "HOU-CUN-2027-01-22-2027-01-24",
+    "origin": "HOU",
+    "destination": "CUN",
+    "depart_date": "2027-01-22",
+    "return_date": "2027-01-24",
+    "price": 374,
+    "baseline": 632,
+    "discount_pct": 40.8,
+    "tier": "Great deal",
+    "first_seen": "2026-12-08"
+  },
+  {
+    "key": "HOU-CUN-2027-02-26-2027-02-28",
+    "origin": "HOU",
+    "destination": "CUN",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 378,
+    "baseline": 632,
+    "discount_pct": 40.2,
+    "tier": "Great deal",
+    "first_seen": "2026-12-08"
+  },
+  {
+    "key": "HOU-BTV-2027-01-22-2027-01-24",
+    "origin": "HOU",
+    "destination": "BTV",
+    "depart_date": "2027-01-22",
+    "return_date": "2027-01-24",
+    "price": 409,
+    "baseline": 532,
+    "discount_pct": 23.1,
+    "tier": "Good deal",
+    "first_seen": "2026-12-08"
+  },
+  {
+    "key": "IAH-MSY-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "MSY",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 163,
+    "baseline": 210.0,
+    "discount_pct": 22.4,
+    "tier": "Good deal",
+    "first_seen": "2026-12-08"
   }
 ]
