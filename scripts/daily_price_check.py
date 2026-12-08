@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 7)
+TODAY = date(2026, 12, 8)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -31,25 +31,10 @@ while d <= end:
 
 # Re-verified fresh from the raw Finn and Fallon event list (literal date-range
 # overlap against each Sat/Sun, not an inferred RRULE, and not carried forward
-# from any prior run's list) on 2026-12-06, per AGENT_PROMPT.md step 2-4's
-# "always re-derive, don't trust a prior run's list" guidance. Of the 13 raw
-# Sat/Sun weekends in the Dec2026-Mar2027 window, the literal Finn and Fallon
-# multi-day "Kids" event spans found this run block: Dec19/20, Dec26/27 (both
-# covered by one 11-day Dec18-28 winter-break span), Jan16/17 (Jan15-17 span),
-# Jan30/31 (Jan29-31 span), Feb6/7 (Feb5-7 span), and Feb20/21 (Feb19-21 span)
-# -- 6 blocked, 6 available (Dec11/13 weekend's cutoff is tomorrow so still
-# bookable; Mar6/7 is also kids-blocked by a Mar5-7 span but falls right at the
-# edge of the 3-month window so excluded from the pair scope either way).
-# CORRECTION vs the 2026-12-05 run's note: that run claimed NO Finn and Fallon
-# event overlapped Feb20/21 and treated it as available. A direct re-fetch of
-# that calendar for the 2027-02-15..2027-02-25 range today found event id
-# "0k9o1jrr6s28hk1ahaac6f157k_20270219" (updated 2026-04-23, not newly added --
-# this was always there) with start=2027-02-19/end=2027-02-22, i.e. a literal
-# Fri-Sat-Sun span covering Feb19/20/21. That 2026-12-05 claim was simply wrong
-# (likely an oversight reading the raw event list). Feb20/21 is blocked this
-# run and should stay blocked going forward unless the event itself changes --
-# future runs: trust fresh literal re-derivation over any prior run's note,
-# this one included.
+# from any prior run's list) on 2026-12-08, per AGENT_PROMPT.md step 2-4's
+# "always re-derive, don't trust a prior run's list" guidance. Same 6
+# available / 6 blocked split as 2026-12-06/07 (no new Finn and Fallon events
+# since); Dec11/13 is now the imminent weekend (Friday departure is tomorrow).
 # This also checked all other calendars on the account (Holidays, Texas A&M
 # football/basketball, 9/80 Schedule, Wertheimer Middle School, Jazz-10UG,
 # Patriots-10U) for any "Kids"-titled event; none found outside Finn and Fallon.
