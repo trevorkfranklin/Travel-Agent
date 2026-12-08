@@ -423530,6 +423530,13 @@
           "return_date": "2027-02-14",
           "price": 212,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 204,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-08"
@@ -431147,9 +431154,51 @@
           "return_date": "2027-02-28",
           "price": 639,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 944,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 843,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 642,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 644,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 644,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 639,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-SJU": {
       "origin": "IAH",
@@ -436175,9 +436224,51 @@
           "return_date": "2027-02-28",
           "price": 235,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 290,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 583,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 352,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 245,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 240,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 230,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-SLC": {
       "origin": "IAH",
@@ -441224,9 +441315,51 @@
           "return_date": "2027-02-28",
           "price": 218,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 520,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 741,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 188,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 219,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 198,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 183,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-SRQ": {
       "origin": "IAH",
@@ -446174,9 +446307,51 @@
           "return_date": "2027-02-28",
           "price": 425,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 801,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 642,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 493,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 432,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 585,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 425,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-TPA": {
       "origin": "IAH",
@@ -451180,9 +451355,51 @@
           "return_date": "2027-02-28",
           "price": 120,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 363,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 334,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 197,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 130,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 204,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-26",
+          "return_date": "2027-02-28",
+          "price": 120,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-TUS": {
       "origin": "IAH",
@@ -456157,6 +456374,41 @@
           "depart_date": "2027-02-26",
           "return_date": "2027-02-28",
           "price": 382,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 987,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 527,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 372,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 372,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-14",
+          "price": 490,
           "source": "fast_flights_daily"
         }
       ],
@@ -461150,9 +461402,37 @@
           "return_date": "2027-02-28",
           "price": 399,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2026-12-11",
+          "return_date": "2026-12-13",
+          "price": 659,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 481,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 399,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-08",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 399,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-06"
+      "last_checked_at": "2026-12-08"
     },
     "IAH-VPS": {
       "origin": "IAH",
