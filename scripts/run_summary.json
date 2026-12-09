@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-08",
-  "total_pairs": 660,
-  "processed": 660,
-  "ok": 635,
-  "err": 19,
-  "skipped_known_bad_routes": 6,
-  "new_observations": 635,
-  "stopped_early": false,
-  "stop_reason": null
+  "date": "2026-12-09",
+  "total_pairs": 770,
+  "processed": 0,
+  "ok": 0,
+  "err": 0,
+  "skipped_known_bad_routes": 0,
+  "new_observations": 0,
+  "stopped_early": true,
+  "stop_reason": "fast-flights total block from the start: 6/6 diagnostic probes across 6 distinct major routes (near-term and far-future dates) failed with FlightsNotFound/errorHasStatus:true, matching the 2026-11-30/2026-12-07 total-block signature; full run skipped per AGENT_PROMPT.md step 6f rather than hammering a blocked endpoint. WebSearch/WebFetch fallback across deal-blog sites also found nothing actionable. No new observations, no new deals, no email sent."
 }

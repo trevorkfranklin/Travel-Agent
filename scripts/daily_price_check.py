@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 8)
+TODAY = date(2026, 12, 9)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -31,29 +31,35 @@ while d <= end:
 
 # Re-verified fresh from the raw Finn and Fallon event list (literal date-range
 # overlap against each Sat/Sun, not an inferred RRULE, and not carried forward
-# from any prior run's list) on 2026-12-08, per AGENT_PROMPT.md step 2-4's
-# "always re-derive, don't trust a prior run's list" guidance. Same 6
-# available / 6 blocked split as 2026-12-06/07 (no new Finn and Fallon events
-# since); Dec11/13 is now the imminent weekend (Friday departure is tomorrow).
-# This also checked all other calendars on the account (Holidays, Texas A&M
-# football/basketball, 9/80 Schedule, Wertheimer Middle School, Jazz-10UG,
-# Patriots-10U) for any "Kids"-titled event; none found outside Finn and Fallon.
+# from any prior run's list) on 2026-12-09, per AGENT_PROMPT.md step 2-4's
+# "always re-derive, don't trust a prior run's list" guidance. This run found
+# 2027-01-15/17 newly available -- it had never appeared in a prior run's
+# AVAILABLE_WEEKENDS/CONFLICTS list even though no Finn-and-Fallon "Kids"
+# event overlaps that Sat/Sun (the only nearby event is the single-day
+# Thursday 1/14 "Kids" day, which doesn't touch the 1/16-1/17 weekend) --
+# apparently missed by every prior run, same class of gap as the 2026-11-27
+# first_check_vs_seeded_floor_note incident. Also re-checked all other
+# calendars on the account (Holidays, Texas A&M football/men's basketball,
+# 9/80 Schedule, Wertheimer Middle School, Jazz-10UG, Patriots-10U) for any
+# "Kids"-titled event; none found outside Finn and Fallon.
 AVAILABLE_WEEKENDS = [
     ("2026-12-11", "2026-12-13"),
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
+    ("2027-01-15", "2027-01-17"),
     ("2027-01-22", "2027-01-24"),
     ("2027-02-12", "2027-02-14"),
     ("2027-02-26", "2027-02-28"),
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-06 against the Texas A&M men's basketball calendar, the
+# Re-verified 2026-12-09 against the Texas A&M men's basketball calendar, the
 # Holidays in United States calendar, and the primary calendar directly.
 CONFLICTS = {
     ("2026-12-11", "2026-12-13"): "Already booked: Cancun trip (Haven Riviera Cancun, Thu 12/10-Mon 12/14); Texas A&M basketball vs Florida State (Sat 12/12)",
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
+    ("2027-01-15", "2027-01-17"): "Texas A&M basketball vs LSU (Sat 1/16)",
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
