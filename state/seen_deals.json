@@ -6293,5 +6293,41 @@
     "discount_pct": 22.4,
     "tier": "Good deal",
     "first_seen": "2026-12-08"
+  },
+  {
+    "key": "HOU-MIA-2027-01-01-2027-01-03",
+    "origin": "HOU",
+    "destination": "MIA",
+    "depart_date": "2027-01-01",
+    "return_date": "2027-01-03",
+    "price": 412,
+    "baseline": 540,
+    "discount_pct": 23.7,
+    "tier": "Good deal",
+    "first_seen": "2026-12-10"
+  },
+  {
+    "key": "HOU-MEX-2027-01-01-2027-01-03",
+    "origin": "HOU",
+    "destination": "MEX",
+    "depart_date": "2027-01-01",
+    "return_date": "2027-01-03",
+    "price": 889,
+    "baseline": 1156,
+    "discount_pct": 23.1,
+    "tier": "Good deal",
+    "first_seen": "2026-12-10"
+  },
+  {
+    "key": "HOU-PUJ-2027-01-01-2027-01-03",
+    "origin": "HOU",
+    "destination": "PUJ",
+    "depart_date": "2027-01-01",
+    "return_date": "2027-01-03",
+    "price": 821,
+    "baseline": 1061.0,
+    "discount_pct": 22.6,
+    "tier": "Good deal",
+    "first_seen": "2026-12-10"
   }
 ]
