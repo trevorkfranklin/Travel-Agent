@@ -6329,5 +6329,17 @@
     "discount_pct": 22.6,
     "tier": "Good deal",
     "first_seen": "2026-12-10"
+  },
+  {
+    "key": "HOU-JFK-2027-01-08-2027-01-10",
+    "origin": "HOU",
+    "destination": "JFK",
+    "depart_date": "2027-01-08",
+    "return_date": "2027-01-10",
+    "price": 342,
+    "baseline": 435.0,
+    "discount_pct": 21.4,
+    "tier": "Good deal",
+    "first_seen": "2026-12-11"
   }
 ]
