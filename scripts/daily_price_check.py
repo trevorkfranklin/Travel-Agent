@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 11)
+TODAY = date(2026, 12, 12)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -21,7 +21,7 @@ DEAL_THRESHOLD_PCT = 20
 # All Sat/Sun weekends in the 3-month lookahead, Friday-departure/Sunday-return trip.
 WEEKENDS = []
 d = TODAY
-end = date(2027, 3, 2)
+end = date(2027, 3, 12)
 while d <= end:
     if d.weekday() == 5:  # Saturday
         fri = d - timedelta(days=1)
@@ -29,23 +29,24 @@ while d <= end:
         WEEKENDS.append((fri.isoformat(), sun.isoformat()))
     d += timedelta(days=1)
 
-# Re-verified fresh from the raw Finn and Fallon event list on 2026-12-11 by
-# fetching every literal event (not an inferred RRULE, not carried forward
-# from any prior run's list) and checking literal date-range overlap against
-# each Sat/Sun in the lookahead window, per AGENT_PROMPT.md step 2-4's
-# "always re-derive, don't trust a prior run's list" guidance. Same result as
-# the 2026-12-10 run: the recurring 3-day Fri-Sat-Sun "Kids" block (distinct
-# from the weekly single-day Thursday "Kids" series) blocks Dec19-20/Dec26-27
-# (one extended ~11-day winter-break instance), Jan16-17, Jan30-31, Feb6-7,
-# Feb20-21, and Mar6-7 -- all confirmed by literal start/end dates on each
-# instance, not an inferred pattern. Also re-checked all other calendars on
-# the account (Holidays, Texas A&M men's basketball, football [empty], 9/80
-# Schedule, Wertheimer Middle School, Jazz-10UG, Patriots-10U) for any
-# "Kids"-titled event; none found outside Finn and Fallon. Today (2026-12-11)
-# is itself the Friday-departure day for the first weekend below, so it's
-# still in scope (not yet past the cutoff).
+# Re-derived fresh from scratch on 2026-12-12 by fetching every literal event
+# (not an inferred RRULE, not carried forward from any prior run's list) from
+# ALL calendars on the account via the Google Calendar MCP tool, and checking
+# literal date-range overlap against each Sat/Sun in the lookahead window, per
+# AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's
+# list" guidance. Today (2026-12-12) is itself a Saturday, so its own weekend
+# (Fri 12/11-Sun 12/13) already had its Friday-departure cutoff pass
+# yesterday and is excluded. The Finn and Fallon calendar has two distinct
+# recurring "Kids" series: a weekly single-day Thursday event, and a separate
+# recurring 3-day Fri-Sat-Sun block (one instance of which extends to an
+# ~11-day winter-break span, Dec18-28). Only the 3-day-block instances overlap
+# a Sat/Sun: Dec19-20/Dec26-27 (the winter-break span), Jan16-17, Jan30-31,
+# Feb6-7, Feb20-21, and Mar6-7. No other calendar (Holidays, Texas A&M men's
+# basketball, football [empty], 9/80 Schedule, Wertheimer Middle School,
+# Jazz-10UG, Patriots-10U) has any "Kids"-titled event. Available set
+# (depart Fri/return Sun) is unchanged from 2026-12-11's run minus the
+# now-past Dec11-13 weekend.
 AVAILABLE_WEEKENDS = [
-    ("2026-12-11", "2026-12-13"),
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
     ("2027-01-22", "2027-01-24"),
@@ -54,13 +55,16 @@ AVAILABLE_WEEKENDS = [
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-10 against the Texas A&M men's basketball calendar, the
+# Re-verified 2026-12-12 against the Texas A&M men's basketball calendar, the
 # Holidays in United States calendar, and the primary calendar directly.
+# Dropped the stale "Texas A&M basketball @ Ole Miss (Sat 1/23)" note from the
+# 2026-12-11 run -- that game is no longer on the 1/23 slot in the fresh
+# calendar fetch (schedule must have shifted); "Tillie's Birthday!" is still
+# there and is the only 1/22-24 conflict now.
 CONFLICTS = {
-    ("2026-12-11", "2026-12-13"): "Already booked: Cancun trip (Haven Riviera Cancun, Thu 12/10-Mon 12/14); Texas A&M basketball vs Florida State (Sat 12/12)",
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
-    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
+    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
 }
