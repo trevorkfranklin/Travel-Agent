@@ -6341,5 +6341,17 @@
     "discount_pct": 21.4,
     "tier": "Good deal",
     "first_seen": "2026-12-11"
+  },
+  {
+    "key": "IAH-LGB-2027-02-12-2027-02-14",
+    "origin": "IAH",
+    "destination": "LGB",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 704,
+    "baseline": 887,
+    "discount_pct": 20.6,
+    "tier": "Good deal",
+    "first_seen": "2026-12-12"
   }
 ]
