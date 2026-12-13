@@ -2,15 +2,15 @@
 """Detect qualifying deals from today's fast-flights observations against
 per-exact-pair historical baselines, apply the data-quality sanity check from
 config.json's observation_baseline_quality_note, and write candidates for review.
-Calendar availability re-verified fresh 2026-12-11 (see daily_price_check.py);
-same 6-weekend set as 2026-12-10."""
+Calendar availability re-verified fresh 2026-12-13 (see daily_price_check.py);
+same 5-weekend set as 2026-12-12."""
 import json
 import os
 import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 12).isoformat()
+TODAY = date(2026, 12, 13).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {

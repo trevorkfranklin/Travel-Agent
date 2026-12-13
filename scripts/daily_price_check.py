@@ -12,7 +12,7 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 12)
+TODAY = date(2026, 12, 13)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
@@ -29,23 +29,22 @@ while d <= end:
         WEEKENDS.append((fri.isoformat(), sun.isoformat()))
     d += timedelta(days=1)
 
-# Re-derived fresh from scratch on 2026-12-12 by fetching every literal event
+# Re-derived fresh from scratch on 2026-12-13 by fetching every literal event
 # (not an inferred RRULE, not carried forward from any prior run's list) from
 # ALL calendars on the account via the Google Calendar MCP tool, and checking
 # literal date-range overlap against each Sat/Sun in the lookahead window, per
 # AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's
-# list" guidance. Today (2026-12-12) is itself a Saturday, so its own weekend
-# (Fri 12/11-Sun 12/13) already had its Friday-departure cutoff pass
-# yesterday and is excluded. The Finn and Fallon calendar has two distinct
-# recurring "Kids" series: a weekly single-day Thursday event, and a separate
-# recurring 3-day Fri-Sat-Sun block (one instance of which extends to an
-# ~11-day winter-break span, Dec18-28). Only the 3-day-block instances overlap
-# a Sat/Sun: Dec19-20/Dec26-27 (the winter-break span), Jan16-17, Jan30-31,
-# Feb6-7, Feb20-21, and Mar6-7. No other calendar (Holidays, Texas A&M men's
-# basketball, football [empty], 9/80 Schedule, Wertheimer Middle School,
-# Jazz-10UG, Patriots-10U) has any "Kids"-titled event. Available set
-# (depart Fri/return Sun) is unchanged from 2026-12-11's run minus the
-# now-past Dec11-13 weekend.
+# list" guidance. Today (2026-12-13) is itself a Sunday, the back half of the
+# now-past Dec11-13 weekend, which is excluded. The Finn and Fallon calendar
+# has two distinct recurring "Kids" series: a weekly single-day Thursday
+# event, and a separate recurring 3-day Fri-Sat-Sun block (one instance of
+# which extends to an ~11-day winter-break span, Dec18-28). Only the
+# 3-day-block instances overlap a Sat/Sun: Dec19-20/Dec26-27 (the
+# winter-break span), Jan16-17, Jan30-31, Feb6-7, Feb20-21, and Mar6-7. No
+# other calendar (Holidays, Texas A&M men's basketball, football [empty],
+# 9/80 Schedule, Wertheimer Middle School, Jazz-10UG, Patriots-10U) has any
+# "Kids"-titled event. Available set (depart Fri/return Sun) is unchanged
+# from 2026-12-12's run.
 AVAILABLE_WEEKENDS = [
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
