@@ -2,15 +2,15 @@
 """Detect qualifying deals from today's fast-flights observations against
 per-exact-pair historical baselines, apply the data-quality sanity check from
 config.json's observation_baseline_quality_note, and write candidates for review.
-Calendar availability re-verified fresh 2026-12-13 (see daily_price_check.py);
-same 5-weekend set as 2026-12-12."""
+Calendar availability re-verified fresh 2026-12-14 (see daily_price_check.py);
+adds the newly-in-window 2027-03-12/14 weekend versus 2026-12-13's 5-weekend set."""
 import json
 import os
 import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 13).isoformat()
+TODAY = date(2026, 12, 14).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
@@ -19,6 +19,7 @@ CONFLICTS = {
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
+    ("2027-03-12", "2027-03-14"): "",
 }
 
 

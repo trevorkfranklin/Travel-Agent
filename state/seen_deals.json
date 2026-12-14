@@ -6353,5 +6353,17 @@
     "discount_pct": 20.6,
     "tier": "Good deal",
     "first_seen": "2026-12-12"
+  },
+  {
+    "key": "HOU-MBJ-2027-01-01-2027-01-03",
+    "origin": "HOU",
+    "destination": "MBJ",
+    "depart_date": "2027-01-01",
+    "return_date": "2027-01-03",
+    "price": 905,
+    "baseline": 1168,
+    "discount_pct": 22.5,
+    "tier": "Good deal",
+    "first_seen": "2026-12-14"
   }
 ]
