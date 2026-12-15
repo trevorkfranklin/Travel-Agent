@@ -6365,5 +6365,29 @@
     "discount_pct": 22.5,
     "tier": "Good deal",
     "first_seen": "2026-12-14"
+  },
+  {
+    "key": "IAH-LGA-2027-02-26-2027-02-28",
+    "origin": "IAH",
+    "destination": "LGA",
+    "depart_date": "2027-02-26",
+    "return_date": "2027-02-28",
+    "price": 163,
+    "baseline": 238,
+    "discount_pct": 31.5,
+    "tier": "Great deal",
+    "first_seen": "2026-12-15"
+  },
+  {
+    "key": "IAH-JAC-2027-02-12-2027-02-14",
+    "origin": "IAH",
+    "destination": "JAC",
+    "depart_date": "2027-02-12",
+    "return_date": "2027-02-14",
+    "price": 564,
+    "baseline": 718,
+    "discount_pct": 21.4,
+    "tier": "Good deal",
+    "first_seen": "2026-12-15"
   }
 ]

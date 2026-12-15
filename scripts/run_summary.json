@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "total_pairs": 660,
   "processed": 660,
-  "ok": 511,
-  "err": 143,
+  "ok": 585,
+  "err": 69,
   "skipped_known_bad_routes": 6,
-  "new_observations": 511,
+  "new_observations": 585,
   "stopped_early": false,
   "stop_reason": null
 }
