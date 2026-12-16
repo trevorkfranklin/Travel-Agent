@@ -12,17 +12,17 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 15)
+TODAY = date(2026, 12, 16)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
 DEAL_THRESHOLD_PCT = 20
 
-# Re-derived fresh from scratch on 2026-12-15 by fetching every literal event
+# Re-derived fresh from scratch on 2026-12-16 by fetching every literal event
 # (not an inferred RRULE, not carried forward from any prior run's list) from
 # ALL calendars on the account via the Google Calendar MCP tool, and checking
 # literal date-range overlap against each Sat/Sun in the lookahead window
-# (today through calendar_lookahead_months=3 => 2027-03-15), per
+# (today through calendar_lookahead_months=3 => 2027-03-16), per
 # AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's
 # list" guidance. The Finn and Fallon calendar has two distinct recurring
 # "Kids" series: a weekly single-day Thursday event, and a separate
@@ -33,9 +33,10 @@ DEAL_THRESHOLD_PCT = 20
 # men's basketball, football [empty], 9/80 Schedule, Wertheimer Middle
 # School, Jazz-10UG, Patriots-10U) has any "Kids"-titled event, and the
 # primary calendar's only non-Kids events on these weekends are already
-# folded into CONFLICTS below. Available set unchanged from 2026-12-14's run
+# folded into CONFLICTS below. Available set unchanged from 2026-12-15's run
 # (same 6 weekends; the window simply slid one day forward with no new
-# weekend entering/leaving it).
+# weekend entering/leaving it -- the next Sat/Sun after Mar13-14, namely
+# Mar20-21, falls outside the Dec16+3mo=Mar16 window).
 AVAILABLE_WEEKENDS = [
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
@@ -46,15 +47,18 @@ AVAILABLE_WEEKENDS = [
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-14 against the Texas A&M men's basketball calendar, the
+# Re-verified 2026-12-16 against the Texas A&M men's basketball calendar, the
 # Holidays in United States calendar, and the primary calendar directly.
+# Changes vs. 2026-12-15: Texas A&M @ Ole Miss (men's basketball) now lands on
+# Sat 1/23, added alongside Tillie's Birthday; Daylight Saving Time starts
+# Sun 3/14, newly flagged for the 3/12-14 weekend (was empty before).
 CONFLICTS = {
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
-    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23)",
+    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
-    ("2027-03-12", "2027-03-14"): "",
+    ("2027-03-12", "2027-03-14"): "Daylight Saving Time starts (Sun 3/14)",
 }
 
 KNOWN_PARSER_INDEXERROR_ROUTES = {"IAH-SJD"}  # seen failing consistently 2026-10-30
