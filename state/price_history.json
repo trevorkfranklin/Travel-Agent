@@ -170781,6 +170781,13 @@
           "return_date": "2027-02-14",
           "price": 366,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-16",
+          "depart_date": "2027-03-12",
+          "return_date": "2027-03-14",
+          "price": 393,
+          "source": "fast_flights_daily"
         }
       ],
       "last_checked_at": "2026-12-16"
@@ -176181,9 +176188,30 @@
           "return_date": "2027-03-14",
           "price": 389,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-16",
+          "depart_date": "2027-01-01",
+          "return_date": "2027-01-03",
+          "price": 589,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-16",
+          "depart_date": "2027-01-08",
+          "return_date": "2027-01-10",
+          "price": 344,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-16",
+          "depart_date": "2027-01-22",
+          "return_date": "2027-01-24",
+          "price": 379,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-15"
+      "last_checked_at": "2026-12-16"
     },
     "HOU-SAN": {
       "origin": "HOU",
