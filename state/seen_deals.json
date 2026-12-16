@@ -6389,5 +6389,17 @@
     "discount_pct": 21.4,
     "tier": "Good deal",
     "first_seen": "2026-12-15"
+  },
+  {
+    "key": "IAH-MCO-2027-01-22-2027-01-24",
+    "origin": "IAH",
+    "destination": "MCO",
+    "depart_date": "2027-01-22",
+    "return_date": "2027-01-24",
+    "price": 122,
+    "baseline": 163,
+    "discount_pct": 25.2,
+    "tier": "Good deal",
+    "first_seen": "2026-12-16"
   }
 ]
