@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "total_pairs": 660,
-  "processed": 270,
-  "ok": 203,
-  "err": 61,
-  "skipped_known_bad_routes": 6,
-  "new_observations": 203,
+  "processed": 0,
+  "ok": 0,
+  "err": 6,
+  "skipped_known_bad_routes": 0,
+  "new_observations": 0,
   "stopped_early": true,
-  "stop_reason": "error clustering: 25 consecutive failures"
+  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (AttributeError: missing script.ds:1 node / IndexError in parse_js) across near-term and far-future major routes before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-17. WebFetch fallback (Thrifty Traveler, Secret Flying, Dollar Flight Club, Going, Texas Cheap Flights) also found nothing actionable."
 }
