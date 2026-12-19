@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "total_pairs": 660,
   "processed": 0,
   "ok": 0,
@@ -7,5 +7,5 @@
   "skipped_known_bad_routes": 0,
   "new_observations": 0,
   "stopped_early": true,
-  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (IndexError in parse_js / AttributeError on missing script.ds:1 node) across major routes and the 6 currently-available weekends, before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-18. This is the 2nd CONSECUTIVE near-0% day (after 2026-12-17), meeting the escalation threshold set in earlier notes -- flagged to Trevor as a proactive notification. WebFetch fallback (Thrifty Traveler, Secret Flying, Dollar Flight Club, Texas Cheap Flights) found nothing actionable (dateless posts for already-seeded routes, or a non-Houston route)."
+  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (IndexError in parse_js / AttributeError on missing script.ds:1 node) across major routes and the 2027-01-01/03 available weekend, before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-19. This is the 3rd CONSECUTIVE near-0% day (after 2026-12-17 and 2026-12-18) -- the longest streak seen yet, clearing the escalation threshold the note has flagged since 12-18. Flagged to Trevor as a proactive notification. WebFetch fallback (Thrifty Traveler, Secret Flying, Dollar Flight Club, Texas Cheap Flights, Going) found nothing actionable (dateless posts for already-seeded routes, bot-check/auth walls, or 404)."
 }
