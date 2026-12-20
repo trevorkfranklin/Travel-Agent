@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-19",
-  "total_pairs": 660,
+  "date": "2026-12-20",
+  "total_pairs": 0,
   "processed": 0,
   "ok": 0,
   "err": 6,
   "skipped_known_bad_routes": 0,
   "new_observations": 0,
   "stopped_early": true,
-  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (IndexError in parse_js / AttributeError on missing script.ds:1 node) across major routes and the 2027-01-01/03 available weekend, before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-19. This is the 3rd CONSECUTIVE near-0% day (after 2026-12-17 and 2026-12-18) -- the longest streak seen yet, clearing the escalation threshold the note has flagged since 12-18. Flagged to Trevor as a proactive notification. WebFetch fallback (Thrifty Traveler, Secret Flying, Dollar Flight Club, Texas Cheap Flights, Going) found nothing actionable (dateless posts for already-seeded routes, bot-check/auth walls, or 404)."
+  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (IndexError in parse_js / AttributeError on missing script.ds:1 node) across major routes (HOU-ABQ, IAH-DEN, HOU-MCO, IAH-MIA, HOU-ATL, IAH-ORD) and the 2027-01-01/03 available weekend, before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-20. This is the 4th CONSECUTIVE near-0% day (after 2026-12-17, 2026-12-18, 2026-12-19) -- a new record streak, one day longer than the prior longest (3 days). Flagged to Trevor as a proactive notification. Fresh calendar re-derivation (all 9 calendars, literal event-instance overlap) done first: identical 6-weekend available set and identical CONFLICTS to the last 4 days (2027-01-01/03, 01-08/10, 01-22/24, 02-12/14, 02-26/28, 03-12/14), confirming no calendar drift across 5 days running. WebFetch fallback across Thrifty Traveler (no HOU/IAH posts), Secret Flying (403 Forbidden), Dollar Flight Club (404), and Texas Cheap Flights (reachable; same 5 stale posts as 12-18/12-19 -- HOU-ATL $117, HOU-MIA $97/$127 'Error Fare', IAH-MIA $38 'Error Fare', IAH-ATL $38 -- all routes already in the 110-route seeded set, none with travel dates given, so none confirmable against the 6 available weekends; withheld as inapplicable per the 12-09/12-17/12-18/12-19 precedent for dateless error-fare posts) also turned up nothing actionable. No new observations logged, no new deals, no email sent today."
 }
