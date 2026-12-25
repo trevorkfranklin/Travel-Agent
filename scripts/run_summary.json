@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-24",
-  "total_pairs": 0,
-  "processed": 0,
-  "ok": 0,
-  "err": 6,
-  "skipped_known_bad_routes": 0,
-  "new_observations": 0,
+  "date": "2026-12-25",
+  "total_pairs": 770,
+  "processed": 176,
+  "ok": 110,
+  "err": 59,
+  "skipped_known_bad_routes": 7,
+  "new_observations": 110,
   "stopped_early": true,
-  "stop_reason": "fast-flights blocked from the start: 6/6 diagnostic probes failed (IndexError in parse_js, same signature as the prior seven days) across major routes (HOU-ABQ, IAH-DEN, HOU-MCO, IAH-MIA, HOU-ATL, IAH-ORD) and the 2027-01-01/03 available weekend, before any full-run pairs were attempted; see config.json fast_flights_total_block_note UPDATE 2026-12-24. This is the 8th CONSECUTIVE near-0% day (after 2026-12-17 through 12-23) -- a new record streak, longer than a full calendar week. Flagged to Trevor as a proactive notification. Fresh calendar re-derivation (all 9 calendars, literal event-instance overlap) done first: identical 6-weekend available set and identical CONFLICTS to the last 8 days (2027-01-01/03, 01-08/10, 01-22/24, 02-12/14, 02-26/28, 03-12/14), confirming no calendar drift across 9 days running. WebFetch fallback across Thrifty Traveler (no HOU/IAH posts), Secret Flying (loaded fine, international routes only, nothing from Houston), Dollar Flight Club (404), Going (auth wall), and Texas Cheap Flights (reachable; same stale posts as prior days -- HOU-MIA $107/$127, HOU-ATL $117 -- all routes already in the 110-route seeded set, none with travel dates given, so none confirmable against the 6 available weekends; withheld as inapplicable per the 12-09 precedent) also turned up nothing actionable. No new observations logged, no new deals, no email sent today."
+  "stop_reason": "error clustering: 25 consecutive failures"
 }

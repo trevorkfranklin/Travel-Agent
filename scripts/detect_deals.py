@@ -11,7 +11,7 @@ import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 24).isoformat()
+TODAY = date(2026, 12, 25).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
@@ -20,6 +20,7 @@ CONFLICTS = {
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
+    ("2027-03-05", "2027-03-07"): "Texas A&M basketball vs Texas (Sat 3/6)",
     ("2027-03-12", "2027-03-14"): "Daylight Saving Time starts (Sun 3/14)",
 }
 
