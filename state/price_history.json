@@ -261837,9 +261837,16 @@
           "return_date": "2027-03-14",
           "price": 439,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-27",
+          "depart_date": "2027-03-26",
+          "return_date": "2027-03-28",
+          "price": 414,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-15"
+      "last_checked_at": "2026-12-27"
     },
     "IAH-BTV": {
       "origin": "IAH",
@@ -267305,9 +267312,23 @@
           "return_date": "2027-02-28",
           "price": 439,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-27",
+          "depart_date": "2027-03-05",
+          "return_date": "2027-03-07",
+          "price": 446,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-27",
+          "depart_date": "2027-03-26",
+          "return_date": "2027-03-28",
+          "price": 399,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-16"
+      "last_checked_at": "2026-12-27"
     },
     "IAH-BZN": {
       "origin": "IAH",
@@ -283296,9 +283317,23 @@
           "return_date": "2027-03-14",
           "price": 679,
           "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-27",
+          "depart_date": "2027-03-05",
+          "return_date": "2027-03-07",
+          "price": 457,
+          "source": "fast_flights_daily"
+        },
+        {
+          "date": "2026-12-27",
+          "depart_date": "2027-03-26",
+          "return_date": "2027-03-28",
+          "price": 397,
+          "source": "fast_flights_daily"
         }
       ],
-      "last_checked_at": "2026-12-15"
+      "last_checked_at": "2026-12-27"
     },
     "IAH-CUN": {
       "origin": "IAH",
