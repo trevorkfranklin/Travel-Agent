@@ -12,35 +12,35 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 25)
+TODAY = date(2026, 12, 27)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
 DEAL_THRESHOLD_PCT = 20
 
-# Re-derived fresh from scratch on 2026-12-25 by fetching every literal event
-# (not an inferred RRULE, not carried forward from any prior run's list) from
-# ALL 9 calendars on the account via the Google Calendar MCP tool, and
-# checking literal date-range overlap against each Sat/Sun in the lookahead
-# window (today through calendar_lookahead_months=3 => 2027-03-25), per
-# AGENT_PROMPT.md step 2-4's "always re-derive, don't trust a prior run's
-# list" guidance. The Finn and Fallon calendar has two distinct recurring
-# "Kids" series: a weekly single-day Thursday event, and a separate
-# recurring 3-day Fri-Sat-Sun block (one instance of which extends to an
-# ~11-day winter-break span, Dec18-28). Only the 3-day-block instances
-# overlap a Sat/Sun: Dec26-27 (winter-break span), Jan16-17, Jan30-31,
-# Feb6-7, Feb20-21, Mar20-21. No other calendar (Holidays, Texas A&M men's
-# basketball, football [empty], 9/80 Schedule, Wertheimer Middle School,
-# Jazz-10UG, Patriots-10U) has any "Kids"-titled event, and the primary
-# calendar's only non-Kids events on these weekends are already folded into
-# CONFLICTS below. Available set gained one weekend vs. 2026-12-24's run
-# (2027-03-05/07) that the window's forward slide newly exposed as available
-# -- the Finn and Fallon weekly-Thursday series has an unexplained 3-week gap
-# between Feb25 and Mar18 (no Mar11 instance in the raw event list), so
-# nothing blocks Mar6-7; this looks like the same class of "available
-# weekend nobody had checked yet" gap documented in config.json's
-# kids_calendar_reassessment_note, not a deliberate pattern. Per that note's
-# lesson, trust the literal event list over any inferred regularity.
+# Re-derived fresh from scratch on 2026-12-27 by fetching every literal event
+# instance (not an inferred RRULE, not carried forward from any prior run's
+# list) from ALL 9 calendars on the account via the Google Calendar MCP tool,
+# and checking literal date-range overlap against each Sat/Sun in the
+# lookahead window (today through calendar_lookahead_months=3 => 2027-03-27),
+# per AGENT_PROMPT.md step 2-4's "always re-derive" guidance. The Finn and
+# Fallon calendar's raw event list has two distinct recurring "Kids" series
+# (a weekly single-day Thursday event, and a separate recurring 3-day
+# Fri-Sat-Sun block -- one instance of which is the ~11-day winter-break span
+# Dec18-28) plus one standalone 3-day block (Jan29-31) and a fourth series
+# whose only fetched instance is the Feb5-7 3-day block (event
+# 2vqeejluug8rgf9bon61opf59p_20270205, last updated 2026-12-24 -- newly
+# added/changed since the 12-25/12-26 runs, which is why Feb5-7 is now
+# kids-blocked when it wasn't flagged before). Every individual instance was
+# checked independently by its own literal start/end against each Sat/Sun
+# (end exclusive), per the lesson from the 2026-12-10 correction. Blocked:
+# Jan16-17, Jan30-31, Feb6-7, Feb20-21, Mar20-21 (plus the already-past
+# Dec26-27 winter-break weekend, excluded anyway by the Friday-cutoff rule
+# below since today, 2026-12-27, is already that Sunday). Available set is 8
+# weekends -- one more than 2026-12-26's 7, because the window's forward
+# slide by a day newly exposes 2027-03-26/28 at the far edge (no Kids event
+# there; the weekly-Thursday series' last fetched instance before the window
+# closes is Mar25, which doesn't touch Sat 3/27 or Sun 3/28).
 AVAILABLE_WEEKENDS = [
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
@@ -49,13 +49,16 @@ AVAILABLE_WEEKENDS = [
     ("2027-02-26", "2027-02-28"),
     ("2027-03-05", "2027-03-07"),
     ("2027-03-12", "2027-03-14"),
+    ("2027-03-26", "2027-03-28"),
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-25 against the Texas A&M men's basketball calendar, the
-# Holidays in United States calendar, and the primary calendar directly.
-# New vs. 2026-12-24: added the newly-available 2027-03-05/07 weekend
-# (Texas A&M basketball vs Texas, Sat 3/6).
+# Re-verified 2026-12-27 against the Texas A&M men's basketball calendar, the
+# Holidays in United States calendar, and the primary calendar directly (the
+# Texas A&M football, Wertheimer Middle School, Jazz-10UG, Patriots-10U and
+# 9/80 Schedule calendars returned zero events in the whole lookahead window).
+# New vs. 2026-12-26: 2027-03-26/28 has no conflict (A&M basketball season's
+# last fetched game is Mar6; nothing else lands on that weekend).
 CONFLICTS = {
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",

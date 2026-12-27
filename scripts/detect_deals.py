@@ -2,16 +2,17 @@
 """Detect qualifying deals from today's fast-flights observations against
 per-exact-pair historical baselines, apply the data-quality sanity check from
 config.json's observation_baseline_quality_note, and write candidates for review.
-Calendar availability re-verified fresh 2026-12-16 (see daily_price_check.py);
-same 6-weekend available set as 2026-12-15, with two conflict-note updates
-(Texas A&M @ Ole Miss on 1/23, Daylight Saving Time on 3/14)."""
+Calendar availability re-verified fresh 2026-12-27 (see daily_price_check.py);
+8-weekend available set (one more than 2026-12-26's 7, from the window's
+forward slide exposing 2027-03-26/28), plus Feb5-7 newly kids-blocked by a
+Finn and Fallon event last updated 2026-12-24."""
 import json
 import os
 import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 25).isoformat()
+TODAY = date(2026, 12, 27).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
@@ -22,6 +23,7 @@ CONFLICTS = {
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
     ("2027-03-05", "2027-03-07"): "Texas A&M basketball vs Texas (Sat 3/6)",
     ("2027-03-12", "2027-03-14"): "Daylight Saving Time starts (Sun 3/14)",
+    ("2027-03-26", "2027-03-28"): "",
 }
 
 
