@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-27",
-  "total_pairs": 880,
-  "processed": 84,
-  "ok": 18,
-  "err": 66,
+  "date": "2026-12-28",
+  "total_pairs": 0,
+  "processed": 0,
+  "ok": 0,
+  "err": 0,
   "skipped_known_bad_routes": 0,
-  "new_observations": 18,
+  "new_observations": 0,
   "stopped_early": true,
-  "stop_reason": "error clustering: 25 consecutive failures"
+  "stop_reason": "6-probe diagnostic came back 0/6 before the full run started; skipped per AGENT_PROMPT.md step 6f"
 }
