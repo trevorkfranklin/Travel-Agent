@@ -2,28 +2,32 @@
 """Detect qualifying deals from today's fast-flights observations against
 per-exact-pair historical baselines, apply the data-quality sanity check from
 config.json's observation_baseline_quality_note, and write candidates for review.
-Calendar availability re-verified fresh 2026-12-27 (see daily_price_check.py);
-8-weekend available set (one more than 2026-12-26's 7, from the window's
-forward slide exposing 2027-03-26/28), plus Feb5-7 newly kids-blocked by a
-Finn and Fallon event last updated 2026-12-24."""
+Calendar availability re-verified fresh 2026-12-29 (see daily_price_check.py);
+same 8-weekend available set as 12-27/12-28, no drift. CONFLICTS corrected to add
+Easter Sunday (2027-03-28) and each weekend's own Trevor-9/80-off-day flag where
+the Friday departure date coincides with one -- see daily_price_check.py's comment
+for detail. route_weekend_check_scope changed 2026-12-29 (Trevor authorized) to a
+100-pairs/day rotation instead of unconditional full coverage; this script's own
+baseline logic (seeded-range fallback until 3+ observations exist) already
+tolerates the resulting sparser per-pair data, so no change needed here."""
 import json
 import os
 import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2026, 12, 27).isoformat()
+TODAY = date(2026, 12, 29).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
-    ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
-    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
+    ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9); Trevor's 9/80 off day (Fri 1/8, departure day)",
+    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23); Trevor's 9/80 off day (Fri 1/22, departure day)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
-    ("2027-03-05", "2027-03-07"): "Texas A&M basketball vs Texas (Sat 3/6)",
+    ("2027-03-05", "2027-03-07"): "Texas A&M basketball @ Texas (Sat 3/6); Trevor's 9/80 off day (Fri 3/5, departure day)",
     ("2027-03-12", "2027-03-14"): "Daylight Saving Time starts (Sun 3/14)",
-    ("2027-03-26", "2027-03-28"): "",
+    ("2027-03-26", "2027-03-28"): "Easter Sunday (Sun 3/28)",
 }
 
 

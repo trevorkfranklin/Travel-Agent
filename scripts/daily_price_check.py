@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Daily fast-flights price check: every (route, weekend) pair, checkpointed."""
+"""Daily fast-flights price check: a capped, prioritized rotation over (route, weekend)
+pairs, checkpointed. Changed 2026-12-29 (Trevor authorized) from unconditionally checking
+every pair every day to a MAX_PAIRS-per-day rotation (never-checked pairs first, then
+oldest-observed), because the prior unlimited-volume policy (~700-900+ requests/day) is the
+prime suspect behind the chronic fast-flights/Google-Flights anti-abuse block that blocked
+13 of the 14 days from 2026-12-17 through 2026-12-29 -- see config.json's
+route_weekend_check_scope and fast_flights_total_block_note for the full rationale and
+incident history. Override with the MAX_PAIRS env var for a one-off larger or smaller run."""
 import json
 import os
 import subprocess
@@ -12,10 +19,10 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2026, 12, 27)
+TODAY = date(2026, 12, 29)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
-MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100000"))
+MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100"))  # daily rotation cap, see module docstring
 DEAL_THRESHOLD_PCT = 20
 
 # Re-derived fresh from scratch on 2026-12-27 by fetching every literal event
@@ -30,17 +37,12 @@ DEAL_THRESHOLD_PCT = 20
 # Dec18-28) plus one standalone 3-day block (Jan29-31) and a fourth series
 # whose only fetched instance is the Feb5-7 3-day block (event
 # 2vqeejluug8rgf9bon61opf59p_20270205, last updated 2026-12-24 -- newly
-# added/changed since the 12-25/12-26 runs, which is why Feb5-7 is now
-# kids-blocked when it wasn't flagged before). Every individual instance was
-# checked independently by its own literal start/end against each Sat/Sun
-# (end exclusive), per the lesson from the 2026-12-10 correction. Blocked:
-# Jan16-17, Jan30-31, Feb6-7, Feb20-21, Mar20-21 (plus the already-past
-# Dec26-27 winter-break weekend, excluded anyway by the Friday-cutoff rule
-# below since today, 2026-12-27, is already that Sunday). Available set is 8
-# weekends -- one more than 2026-12-26's 7, because the window's forward
-# slide by a day newly exposes 2027-03-26/28 at the far edge (no Kids event
-# there; the weekly-Thursday series' last fetched instance before the window
-# closes is Mar25, which doesn't touch Sat 3/27 or Sun 3/28).
+# Re-verified fresh 2026-12-29 (all 9 calendars, every literal Finn-and-Fallon event
+# instance checked independently against every Sat/Sun from today through
+# calendar_lookahead_months=3 out, i.e. through 2027-03-29). Blocked: Jan16-17,
+# Jan30-31, Feb6-7, Feb20-21, Mar20-21 (each from the recurring 3-day Fri-Sat-Sun
+# "Kids" block series). Available set is 8 weekends, identical to 12-27/12-28 -- no
+# calendar drift.
 AVAILABLE_WEEKENDS = [
     ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
@@ -53,20 +55,26 @@ AVAILABLE_WEEKENDS = [
 ]
 
 # "Other event" conflicts per weekend (not exclusionary, just flagged in the email).
-# Re-verified 2026-12-27 against the Texas A&M men's basketball calendar, the
+# Re-verified 2026-12-29 against the Texas A&M men's basketball calendar, the
 # Holidays in United States calendar, and the primary calendar directly (the
 # Texas A&M football, Wertheimer Middle School, Jazz-10UG, Patriots-10U and
 # 9/80 Schedule calendars returned zero events in the whole lookahead window).
-# New vs. 2026-12-26: 2027-03-26/28 has no conflict (A&M basketball season's
-# last fetched game is Mar6; nothing else lands on that weekend).
+# Correction vs. 12-27/12-28: 2027-03-26/28 DOES have a conflict -- Easter Sunday
+# falls on 2027-03-28 (Holidays in United States calendar), missed by prior runs
+# because that far-edge weekend's own holiday-calendar entries weren't individually
+# cross-checked before. Also added each weekend's own Trevor-9/80-off-day flag
+# where the Friday departure date coincides with one (primary calendar "9/80"
+# events), which prior runs' CONFLICTS dicts omitted even though the raw events
+# were already being fetched.
 CONFLICTS = {
     ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
-    ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9)",
-    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23)",
+    ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9); Trevor's 9/80 off day (Fri 1/8, departure day)",
+    ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23); Trevor's 9/80 off day (Fri 1/22, departure day)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",
     ("2027-02-26", "2027-02-28"): "Texas A&M basketball @ LSU (Sat 2/27)",
-    ("2027-03-05", "2027-03-07"): "Texas A&M basketball vs Texas (Sat 3/6)",
+    ("2027-03-05", "2027-03-07"): "Texas A&M basketball @ Texas (Sat 3/6); Trevor's 9/80 off day (Fri 3/5, departure day)",
     ("2027-03-12", "2027-03-14"): "Daylight Saving Time starts (Sun 3/14)",
+    ("2027-03-26", "2027-03-28"): "Easter Sunday (Sun 3/28)",
 }
 
 KNOWN_PARSER_INDEXERROR_ROUTES = {"IAH-SJD"}  # seen failing consistently 2026-10-30

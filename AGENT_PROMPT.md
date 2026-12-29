@@ -45,22 +45,30 @@ all three before doing anything else:
    remember them as "possible conflicts" to flag later.
 6. Check real prices via the `fast-flights` Python library (PyPI package; `pip install
    fast-flights` if not already present, though the environment's setup script should have
-   already installed it). Per `route_weekend_check_scope` in config: check **every (route,
-   weekend) pair, every day** — every route in `price_history.json` × every **available**
-   weekend from step 4, no rotation, no cap. This is a deliberate choice: flight pricing is
-   dynamic enough that Trevor wants near-real-time freshness across the whole lookahead window,
-   accepting the higher request volume and the (unquantified but real) risk of tripping Google's
-   own anti-abuse rate-limiting as a trade-off. `fast-flights` queries Google Flights directly via
-   its own URL/protobuf format — no API key, no headless browser, no JS-rendering problem. Do NOT
+   already installed it). Per `route_weekend_check_scope` in config (changed 2026-12-29, Trevor
+   authorized): check a **daily-capped rotation**, not every pair every day — see
+   `route_weekend_check_scope` and `fast_flights_total_block_note` in config.json for why. The
+   prior policy (every route in `price_history.json` × every available weekend, every day, no
+   cap) accepted ~700-900+ fast-flights requests/day as a trade-off for near-real-time
+   freshness; that volume is the prime suspect behind a chronic Google Flights anti-abuse block
+   that left the pipeline unable to check real prices on 13 of the 14 days from 2026-12-17
+   through 2026-12-29. `fast-flights` queries Google Flights directly via its own
+   URL/protobuf format — no API key, no headless browser, no JS-rendering problem. Do NOT
    scrape Kayak/Expedia/Google Flights/Momondo via `WebFetch` — they are JS-rendered apps
    `WebFetch` can't read, and fighting their bot-detection is out of scope.
 
    a. Build the full set of `(route, weekend)` pairs: every route in `price_history.json` ×
-      every **available** weekend from step 4 (roughly 90 routes × a dozen-ish weekends —
-      check the actual counts each run since both lists change over time). Check all of them
-      this run. If a hard time/session limit forces you to stop early, prioritize pairs with no
-      matching observation yet (never-checked), then oldest-observed, so partial runs still make
-      balanced progress — but the target is full coverage every day, not a subset.
+      every **available** weekend from step 4 (roughly 110 routes × a half-dozen-to-dozen
+      weekends — check the actual counts each run since both lists change over time). Sort by
+      priority — pairs with no matching observation yet (never-checked) first, then
+      oldest-observed — and check only the configured daily cap (`MAX_PAIRS` in
+      `scripts/daily_price_check.py`, currently 100), not the full set. This rotation means any
+      single pair typically gets rechecked roughly every ~9 days rather than daily — that's the
+      intended trade-off, not a bug, and `detect_deals.py`'s baseline logic (seeded-range
+      fallback until 3+ observations exist) already tolerates sparser per-pair data. If a hard
+      time/session limit forces a stop before even that capped batch finishes, the same
+      never-checked/oldest-observed priority still applies so partial runs make balanced
+      progress within the day's quota.
    b. For each pair, the trip is **Friday departure → Sunday return** (a 2-night weekend trip),
       NOT Saturday-to-Sunday (that's only a 1-night stay and not what Trevor wants). Use the
       Friday immediately before that weekend's Saturday as `depart_date`, and the Sunday as
