@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "total_pairs": 880,
   "processed": 0,
   "ok": 0,
@@ -7,5 +7,5 @@
   "skipped_known_bad_routes": 0,
   "new_observations": 0,
   "stopped_early": true,
-  "stop_reason": "diagnostic probe 0/6 (block from the start); full run skipped before starting per AGENT_PROMPT.md step 6f"
+  "stop_reason": "diagnostic probe 0/6 (block from the start); full run skipped before starting per AGENT_PROMPT.md step 6f. This is the 2nd consecutive near-0% day since the 2026-12-29 100-pairs/day rotation change (12-30 degraded early at 79/880, 12-31 and 01-01 both blocked from the start) -- see config.json fast_flights_total_block_note for the full update."
 }
