@@ -2,8 +2,9 @@
 """Detect qualifying deals from today's fast-flights observations against
 per-exact-pair historical baselines, apply the data-quality sanity check from
 config.json's observation_baseline_quality_note, and write candidates for review.
-Calendar availability re-verified fresh 2026-12-29 (see daily_price_check.py);
-same 8-weekend available set as 12-27/12-28, no drift. CONFLICTS corrected to add
+Calendar availability re-verified fresh 2027-01-02 (see daily_price_check.py);
+7-weekend available set (2027-01-01/03 dropped off, its Friday having passed),
+otherwise no drift from 12-27 through 01-01. CONFLICTS corrected to add
 Easter Sunday (2027-03-28) and each weekend's own Trevor-9/80-off-day flag where
 the Friday departure date coincides with one -- see daily_price_check.py's comment
 for detail. route_weekend_check_scope changed 2026-12-29 (Trevor authorized) to a
@@ -16,11 +17,10 @@ import statistics
 from datetime import date
 
 REPO = "/home/user/Travel-Agent"
-TODAY = date(2027, 1, 1).isoformat()
+TODAY = date(2027, 1, 2).isoformat()
 DEAL_THRESHOLD_PCT = 20
 
 CONFLICTS = {
-    ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9); Trevor's 9/80 off day (Fri 1/8, departure day)",
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23); Trevor's 9/80 off day (Fri 1/22, departure day)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",

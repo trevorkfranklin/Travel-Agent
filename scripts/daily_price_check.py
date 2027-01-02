@@ -19,32 +19,20 @@ from datetime import date, timedelta
 REPO = "/home/user/Travel-Agent"
 PH_PATH = os.path.join(REPO, "state", "price_history.json")
 SUMMARY_PATH = os.path.join(REPO, "scripts", "run_summary.json")
-TODAY = date(2027, 1, 1)
+TODAY = date(2027, 1, 2)
 CHECKPOINT_EVERY = 40
 CONSEC_FAIL_STOP = 25  # circuit breaker: consecutive hard failures
 MAX_PAIRS = int(os.environ.get("MAX_PAIRS", "100"))  # daily rotation cap, see module docstring
 DEAL_THRESHOLD_PCT = 20
 
-# Re-derived fresh from scratch on 2026-12-27 by fetching every literal event
-# instance (not an inferred RRULE, not carried forward from any prior run's
-# list) from ALL 9 calendars on the account via the Google Calendar MCP tool,
-# and checking literal date-range overlap against each Sat/Sun in the
-# lookahead window (today through calendar_lookahead_months=3 => 2027-03-27),
-# per AGENT_PROMPT.md step 2-4's "always re-derive" guidance. The Finn and
-# Fallon calendar's raw event list has two distinct recurring "Kids" series
-# (a weekly single-day Thursday event, and a separate recurring 3-day
-# Fri-Sat-Sun block -- one instance of which is the ~11-day winter-break span
-# Dec18-28) plus one standalone 3-day block (Jan29-31) and a fourth series
-# whose only fetched instance is the Feb5-7 3-day block (event
-# 2vqeejluug8rgf9bon61opf59p_20270205, last updated 2026-12-24 -- newly
-# Re-verified fresh 2026-12-29 (all 9 calendars, every literal Finn-and-Fallon event
+# Re-verified fresh 2027-01-02 (all 9 calendars, every literal Finn-and-Fallon event
 # instance checked independently against every Sat/Sun from today through
-# calendar_lookahead_months=3 out, i.e. through 2027-03-29). Blocked: Jan16-17,
+# calendar_lookahead_months=3 out, i.e. through 2027-04-02). Blocked: Jan16-17,
 # Jan30-31, Feb6-7, Feb20-21, Mar20-21 (each from the recurring 3-day Fri-Sat-Sun
-# "Kids" block series). Available set is 8 weekends, identical to 12-27/12-28 -- no
-# calendar drift.
+# "Kids" block series). Available set is 7 weekends -- identical to 12-27 through
+# 01-01's 8-weekend set minus 2027-01-01/03, which has now passed (its Friday
+# departure, 01-01, is before today, 01-02) -- no calendar drift.
 AVAILABLE_WEEKENDS = [
-    ("2027-01-01", "2027-01-03"),
     ("2027-01-08", "2027-01-10"),
     ("2027-01-22", "2027-01-24"),
     ("2027-02-12", "2027-02-14"),
@@ -67,7 +55,6 @@ AVAILABLE_WEEKENDS = [
 # events), which prior runs' CONFLICTS dicts omitted even though the raw events
 # were already being fetched.
 CONFLICTS = {
-    ("2027-01-01", "2027-01-03"): "Texas A&M basketball vs Auburn (Sat 1/2); New Year's Day (Fri 1/1, departure day)",
     ("2027-01-08", "2027-01-10"): "Texas A&M basketball @ South Carolina (Sat 1/9); Trevor's 9/80 off day (Fri 1/8, departure day)",
     ("2027-01-22", "2027-01-24"): "Tillie's Birthday! (Sat 1/23); Texas A&M basketball @ Ole Miss (Sat 1/23); Trevor's 9/80 off day (Fri 1/22, departure day)",
     ("2027-02-12", "2027-02-14"): "Texas A&M basketball vs Georgia (Sat 2/13); Valentine's Day (Sun 2/14)",

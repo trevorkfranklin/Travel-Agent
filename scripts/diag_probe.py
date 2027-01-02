@@ -7,8 +7,8 @@ PROBES = [
     ("HOU", "ABQ"), ("IAH", "DEN"), ("HOU", "MCO"),
     ("IAH", "MIA"), ("HOU", "ATL"), ("IAH", "ORD"),
 ]
-DEPART = "2027-01-01"
-RETURN = "2027-01-03"
+DEPART = "2027-01-08"
+RETURN = "2027-01-10"
 
 ok = 0
 for origin, dest in PROBES:
